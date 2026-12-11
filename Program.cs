@@ -15,9 +15,16 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Every page requires login unless marked [AllowAnonymous].
 builder.Services.AddControllersWithViews(o => o.Filters.Add(new AuthorizeFilter()));
+// Database:Provider = "SqlServer" (default) or "MySql" (MySQL / MariaDB, e.g. XAMPP + phpMyAdmin).
+var dbProvider = builder.Configuration["Database:Provider"] ?? "SqlServer";
 builder.Services.AddDbContext<AppDbContext>(o =>
-    o.UseMySql(builder.Configuration.GetConnectionString("DefaultConnection"),
-        ServerVersion.Parse(builder.Configuration["MySqlServerVersion"] ?? "10.4.32-mariadb")));
+{
+    if (dbProvider.Equals("MySql", StringComparison.OrdinalIgnoreCase))
+        o.UseMySql(builder.Configuration.GetConnectionString("MySql"),
+            ServerVersion.Parse(builder.Configuration["Database:MySqlServerVersion"] ?? "10.4.32-mariadb"));
+    else
+        o.UseSqlServer(builder.Configuration.GetConnectionString("SqlServer"));
+});
 
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(o =>
@@ -70,8 +77,11 @@ using (var scope = app.Services.CreateScope())
         db.Database.EnsureCreated();
     }
 
-    // MySQL/MariaDB: EnsureCreated builds the full current schema (layouts, brokers, commissions, indexes),
-    // so the SQL Server-only upgrade script for older databases is not needed.
+    // SQL Server databases created by an earlier version are upgraded in place (idempotent).
+    // MySQL/MariaDB: EnsureCreated builds the full schema on a new database; the upgrade adds Layout FKs to older ones.
+    if (db.Database.IsSqlServer()) SqlServerUpgrade.Run(db);
+    else if (db.Database.IsMySql()) MySqlUpgrade.Run(db);
+
     // Load the workbook rows (only when the tables are empty).
     if (builder.Configuration.GetValue<bool>("Database:AutoCreate")) DbSeeder.Seed(db);
 
@@ -88,6 +98,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseSession();

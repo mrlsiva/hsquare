@@ -31,7 +31,10 @@ public class AppDbContext : DbContext
         b.Entity<AppUser>().HasIndex(x => x.UserName).IsUnique().HasDatabaseName("UX_AppUser_UserName");
 
         // One plot can be assigned to one customer only (enforced in the database too).
-        b.Entity<Customer>().HasIndex(x => x.PlotId).IsUnique().HasDatabaseName("UX_Customer_PlotId");
+        // (MySQL unique indexes already ignore NULLs; SQL Server needs an explicit filter.)
+        var sqlServer = Database.IsSqlServer();
+        var plotIdx = b.Entity<Customer>().HasIndex(x => x.PlotId).IsUnique().HasDatabaseName("UX_Customer_PlotId");
+        if (sqlServer) plotIdx.HasFilter("[PlotId] IS NOT NULL");
         b.Entity<PropertyLayout>().ToTable("PropertyLayout");
         b.Entity<FinancePerson>().ToTable("FinancePerson");
         b.Entity<FinanceTransaction>().ToTable("FinanceTransaction");
@@ -41,7 +44,8 @@ public class AppDbContext : DbContext
         b.Entity<PlotSale>().ToTable("PlotSale");
         b.Entity<CustomerTransaction>().ToTable("CustomerTransaction");
         b.Entity<Expense>().ToTable("Expense");
-        b.Entity<Broker>().HasIndex(x => x.AppUserId).IsUnique().HasDatabaseName("UX_Broker_AppUserId");
+        var brokerUserIdx = b.Entity<Broker>().HasIndex(x => x.AppUserId).IsUnique().HasDatabaseName("UX_Broker_AppUserId");
+        if (sqlServer) brokerUserIdx.HasFilter("[AppUserId] IS NOT NULL");
         b.Entity<Customer>().HasOne(x => x.Broker).WithMany().HasForeignKey(x => x.BrokerId).HasConstraintName("FK_Customer_BrokerId");
         b.Entity<BrokerCommission>().HasOne(x => x.PlotSale).WithMany().HasForeignKey(x => x.PlotSaleId);
         b.Entity<BrokerCommission>().HasOne(x => x.Broker).WithMany().HasForeignKey(x => x.BrokerId);
@@ -49,6 +53,13 @@ public class AppDbContext : DbContext
 
         b.Entity<Plot>().HasIndex(x => new { x.LayoutId, x.PlotCode }).IsUnique().HasDatabaseName("UX_Plot_Layout_PlotCode");
         b.Entity<FinancePerson>().HasIndex(x => new { x.LayoutId, x.PersonName }).IsUnique().HasDatabaseName("UX_FinancePerson_Layout_PersonName");
+
+        // Layout Master (parent) -> Plot Master and every other layout-owned table (children).
+        b.Entity<Plot>().HasOne(x => x.Layout).WithMany(l => l.Plots).HasForeignKey(x => x.LayoutId);
+        b.Entity<Broker>().HasOne(x => x.Layout).WithMany().HasForeignKey(x => x.LayoutId);
+        foreach (var t in new[] { typeof(Customer), typeof(PlotSale), typeof(CustomerTransaction), typeof(OwnerPayment), typeof(Expense),
+                                  typeof(FinancePerson), typeof(FinanceTransaction), typeof(BrokerCommission), typeof(BrokerCommissionPayment) })
+            b.Entity(t).HasOne(typeof(PropertyLayout)).WithMany().HasForeignKey("LayoutId");
 
         // No cascading deletes: money records must never disappear silently.
         foreach (var fk in b.Model.GetEntityTypes().SelectMany(t => t.GetForeignKeys()))

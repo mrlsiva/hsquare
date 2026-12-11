@@ -38,5 +38,7 @@ public class PropertyLayout : IEntity
     [StringLength(500)]
     public string Remarks { get; set; }
 
+    public ICollection<Plot> Plots { get; set; }
+
     [NotMapped] public decimal TotalInvestment => LandPurchaseCost + OtherCosts;
 }

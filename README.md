@@ -1,16 +1,32 @@
 # H Square Real Estate – Layout Sales Manager
-ASP.NET Core 8 MVC + Entity Framework Core + SQL Server, built from the **H_Square_-_Eswar_Nager.xlsx** workbook.
+ASP.NET Core 8 MVC + Entity Framework Core, on **SQL Server** or **MySQL / MariaDB** (e.g. XAMPP + phpMyAdmin), built from the **H_Square_-_Eswar_Nager.xlsx** workbook.
 
 ## Run it
-1. Install the .NET 8 SDK and SQL Server (or Express / LocalDB).
-2. Edit `ConnectionStrings:DefaultConnection` in `appsettings.json`.
-3. `dotnet run` and open the site. With `Database:AutoCreate = true` the database/tables are created and the
-   workbook's existing rows are loaded on first start.
+1. Install the .NET 8 SDK and a database server.
+2. In `appsettings.json` choose the database with `Database:Provider`:
+   - `"SqlServer"` – uses `ConnectionStrings:SqlServer` (SQL Server / Express / LocalDB).
+   - `"MySql"` – uses `ConnectionStrings:MySql` (default: database `hsquare` on XAMPP's MariaDB, user `root`, no password).
+     Set `Database:MySqlServerVersion` to your server's version (`SELECT VERSION();`).
+3. `dotnet run --urls http://localhost:5000` and open the site. With `Database:AutoCreate = true` the tables are created
+   and the workbook's existing rows are loaded on first start (the database itself must already exist for MySQL).
 4. **Login:** `admin` / `Admin@123` (change it under *user menu ▸ Change password*, or change `DefaultAdmin` in appsettings before the first run).
 
-Upgrading an earlier copy? The app adds the broker and multi-layout tables/columns automatically when `Database:AutoCreate` is enabled.
+Upgrading an earlier copy? The app adds the broker / multi-layout tables, columns and Layout foreign keys automatically on start.
 
-Prefer SQL scripts? Set `Database:AutoCreate` to `false`, run `Database/01_Schema.sql` then `02_SeedData.sql`, then `dotnet run`.
+Prefer SQL scripts? Set `Database:AutoCreate` to `false`, then
+- SQL Server: run `Database/01_Schema.sql` then `02_SeedData.sql`;
+- MySQL / phpMyAdmin: import `Database/MySQL_Schema.sql` into the `hsquare` database.
+
+## Company logo
+The logo shown at the top of every page (and on the login page / browser tab) is `wwwroot/images/logo.svg`.
+Replace that file with your own logo, or put your file (e.g. `wwwroot/images/company-logo.png`) and set
+`Company:LogoUrl` to `/images/company-logo.png`. `Company:Name` sets the name shown next to it.
+
+## Dashboard
+Open Layout (after login, or from Layout Master) shows the selected layout's dashboard: Total Income, Total Expenses,
+Owner Payments, sale value, plot counts for **Available**, **Advance / Booked** (Reserved, Advance, Booked),
+**In Progress** and **Sold** (sale completed), and a colour-coded visual grid of every plot (grouped by block,
+with customer, broker and collection progress). Click a status card to filter the grid, or click a plot to open it.
 
 ## Roles
 | Role | Access |

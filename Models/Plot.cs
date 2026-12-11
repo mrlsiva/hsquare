@@ -31,6 +31,7 @@ public class Plot : IEntity
     [StringLength(500)]
     public string Notes { get; set; }
 
+    public PropertyLayout Layout { get; set; }
     public ICollection<PlotSale> Sales { get; set; }
     [NotMapped] public decimal? ReferencePrice => RatePerSqFt.HasValue ? AreaSqFt * RatePerSqFt.Value : (decimal?)null;
 }

@@ -1,0 +1,68 @@
+:root { --brand: #0f4c81; --brand-dark: #0a3559; --accent: #f2a900; --sidebar-w: 240px; }
+body { background: #f4f6fa; }
+
+/* Header with company logo */
+.app-header { background: #fff; border-bottom: 3px solid var(--brand); position: sticky; top: 0; z-index: 1030; }
+.app-header .brand img { height: 46px; width: auto; }
+.app-header .brand .name { font-weight: 700; color: var(--brand-dark); font-size: 1.15rem; line-height: 1.1; }
+.app-header .brand .tag { font-size: .75rem; color: #6c757d; }
+.layout-pill { background: #eef4fb; color: var(--brand-dark); border: 1px solid #cfe0f3; border-radius: 20px; padding: .25rem .75rem; font-size: .85rem; }
+
+/* Sidebar navigation */
+.app-sidebar { width: var(--sidebar-w); background: var(--brand-dark); min-height: calc(100vh - 70px); flex-shrink: 0; }
+.app-sidebar .section { color: #8fb3d9; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; padding: 1rem 1.25rem .35rem; font-weight: 600; }
+.app-sidebar .nav-link { color: #dbe7f4; padding: .5rem 1.25rem; border-left: 3px solid transparent; font-size: .92rem; }
+.app-sidebar .nav-link i { width: 1.4rem; display: inline-block; }
+.app-sidebar .nav-link:hover { background: rgba(255,255,255,.07); color: #fff; }
+.app-sidebar .nav-link.active { background: rgba(255,255,255,.12); color: #fff; border-left-color: var(--accent); font-weight: 600; }
+.app-main { flex-grow: 1; min-width: 0; }
+@media (max-width: 991.98px) { .app-sidebar { width: 100%; min-height: auto; } }
+
+/* KPI cards */
+.kpi { position: relative; border-radius: 14px; color: #fff; padding: 1rem 1.1rem; height: 100%; overflow: hidden; box-shadow: 0 4px 14px rgba(15,76,129,.15); }
+.kpi > i { position: absolute; right: .8rem; top: .6rem; font-size: 2.2rem; opacity: .3; }
+.kpi .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; opacity: .9; }
+.kpi .value { font-size: 1.45rem; font-weight: 700; margin-top: .15rem; }
+.kpi .sub { font-size: .78rem; opacity: .85; }
+.kpi-income { background: linear-gradient(135deg, #1f9d55, #15803d); }
+.kpi-expense { background: linear-gradient(135deg, #e3342f, #b91c1c); }
+.kpi-owner { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.kpi-sale { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+.mini-card { background: #fff; border-radius: 12px; padding: .8rem 1rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); height: 100%; }
+.mini-card .label { font-size: .78rem; color: #6c757d; }
+.mini-card .value { font-weight: 700; font-size: 1.05rem; }
+
+/* Plot status colours */
+.st-available { --c: #16a34a; --bg: #e8f7ee; }
+.st-booked { --c: #d97706; --bg: #fff4e0; }
+.st-progress { --c: #2563eb; --bg: #e6efff; }
+.st-sold { --c: #dc2626; --bg: #fde8e8; }
+.st-hold { --c: #6b7280; --bg: #eef0f3; }
+.st-all { --c: #0f4c81; --bg: #fff; }
+.st-bar-available { background: #16a34a; } .st-bar-booked { background: #d97706; } .st-bar-progress { background: #2563eb; } .st-bar-sold { background: #dc2626; } .st-bar-hold { background: #9ca3af; }
+
+.status-card { background: var(--bg); border: 2px solid transparent; border-left: 6px solid var(--c); border-radius: 12px; padding: .75rem 1rem; text-align: left; transition: transform .1s, box-shadow .1s; }
+.status-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.status-card.active { border-color: var(--c); box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+.status-card .label { font-size: .8rem; color: #495057; font-weight: 600; }
+.status-card .value { font-size: 1.8rem; font-weight: 800; color: var(--c); line-height: 1.1; }
+.status-card .sub { font-size: .72rem; color: #6c757d; }
+
+.legend { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 4px; vertical-align: -1px; }
+.block-title { font-weight: 700; color: var(--brand-dark); margin: .25rem 0 .5rem; border-bottom: 1px dashed #cdd6e0; padding-bottom: .25rem; }
+.plot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
+.plot-tile { display: block; background: var(--bg); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-top: 5px solid var(--c); border-radius: 10px; padding: .5rem .6rem; color: #212529; text-decoration: none; min-height: 92px; transition: transform .1s, box-shadow .1s; }
+.plot-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.12); color: #000; }
+.plot-tile .code { font-weight: 800; font-size: 1.05rem; color: var(--c); }
+.plot-tile .badge-status { font-size: .65rem; background: var(--c); color: #fff; border-radius: 8px; padding: .1rem .4rem; align-self: center; }
+.plot-tile .meta { font-size: .72rem; color: #6c757d; }
+.plot-tile .cust { font-size: .8rem; font-weight: 600; margin-top: .2rem; }
+.mini-progress { height: 4px; background: rgba(0,0,0,.08); border-radius: 2px; overflow: hidden; }
+.mini-progress > div { height: 100%; background: var(--c); }
+
+/* Layout selection cards */
+.layout-card { border: 0; border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.07); transition: transform .1s, box-shadow .1s; }
+.layout-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,76,129,.15); }
+.layout-card .card-top { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-radius: 14px 14px 0 0; padding: 1rem 1.25rem; }
+
+@media print { .no-print, .app-sidebar, .app-header .no-print { display: none !important; } body { background: #fff; font-size: 12px; } .app-header { position: static; } }

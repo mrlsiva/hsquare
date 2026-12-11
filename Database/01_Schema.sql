@@ -201,3 +201,14 @@ IF OBJECT_ID(N'dbo.BrokerCommissionPayment') IS NULL CREATE TABLE dbo.BrokerComm
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name='UX_Broker_AppUserId' AND object_id=OBJECT_ID('dbo.Broker')) CREATE UNIQUE INDEX UX_Broker_AppUserId ON dbo.Broker(AppUserId) WHERE AppUserId IS NOT NULL;
 IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_Customer_BrokerId') ALTER TABLE dbo.Customer ADD CONSTRAINT FK_Customer_BrokerId FOREIGN KEY(BrokerId) REFERENCES dbo.Broker(Id);
 GO
+
+-- Layout Master (parent) -> layout-owned tables (children).
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_Plot_PropertyLayout_LayoutId') ALTER TABLE dbo.Plot ADD CONSTRAINT FK_Plot_PropertyLayout_LayoutId FOREIGN KEY(LayoutId) REFERENCES dbo.PropertyLayout(Id);
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_Customer_PropertyLayout_LayoutId') ALTER TABLE dbo.Customer ADD CONSTRAINT FK_Customer_PropertyLayout_LayoutId FOREIGN KEY(LayoutId) REFERENCES dbo.PropertyLayout(Id);
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_PlotSale_PropertyLayout_LayoutId') ALTER TABLE dbo.PlotSale ADD CONSTRAINT FK_PlotSale_PropertyLayout_LayoutId FOREIGN KEY(LayoutId) REFERENCES dbo.PropertyLayout(Id);
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_CustomerTransaction_PropertyLayout_LayoutId') ALTER TABLE dbo.CustomerTransaction ADD CONSTRAINT FK_CustomerTransaction_PropertyLayout_LayoutId FOREIGN KEY(LayoutId) REFERENCES dbo.PropertyLayout(Id);
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_OwnerPayment_PropertyLayout_LayoutId') ALTER TABLE dbo.OwnerPayment ADD CONSTRAINT FK_OwnerPayment_PropertyLayout_LayoutId FOREIGN KEY(LayoutId) REFERENCES dbo.PropertyLayout(Id);
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_Expense_PropertyLayout_LayoutId') ALTER TABLE dbo.Expense ADD CONSTRAINT FK_Expense_PropertyLayout_LayoutId FOREIGN KEY(LayoutId) REFERENCES dbo.PropertyLayout(Id);
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_FinancePerson_PropertyLayout_LayoutId') ALTER TABLE dbo.FinancePerson ADD CONSTRAINT FK_FinancePerson_PropertyLayout_LayoutId FOREIGN KEY(LayoutId) REFERENCES dbo.PropertyLayout(Id);
+IF NOT EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name='FK_FinanceTransaction_PropertyLayout_LayoutId') ALTER TABLE dbo.FinanceTransaction ADD CONSTRAINT FK_FinanceTransaction_PropertyLayout_LayoutId FOREIGN KEY(LayoutId) REFERENCES dbo.PropertyLayout(Id);
+GO
