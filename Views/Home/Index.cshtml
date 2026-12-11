@@ -42,7 +42,27 @@
     </div>
 }
 
-<!-- Visual plot grid -->
+<!-- Layout plan / visual plot grid -->
+@if (Model.Plan != null)
+{
+    <ul class="nav nav-tabs mb-0 no-print" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabPlan" type="button"><i class="bi bi-map"></i> Plan view</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabGrid" type="button"><i class="bi bi-grid-3x3-gap"></i> Grid view</button></li>
+    </ul>
+}
+else if (User.IsInRole(Roles.Admin))
+{
+    <div class="alert alert-info d-flex flex-wrap align-items-center justify-content-between gap-2 no-print">
+        <span><i class="bi bi-map"></i> Upload this layout's plan (PDF or image) to see every plot coloured by status on the actual drawing.</span>
+        <a asp-controller="LayoutPlan" asp-action="Upload" class="btn btn-sm btn-primary">Upload layout plan</a>
+    </div>
+}
+<div class="tab-content">
+@if (Model.Plan != null)
+{
+    <div class="tab-pane fade show active" id="tabPlan">@await Html.PartialAsync("_PlanViewer", Model.Plan)</div>
+}
+<div class="@(Model.Plan != null ? "tab-pane fade" : "")" id="tabGrid">
 <div class="card shadow-sm mb-4">
     <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
         <h5 class="mb-0"><i class="bi bi-grid-3x3-gap"></i> Plot Layout</h5>
@@ -93,6 +113,8 @@
         }
     </div>
 </div>
+</div><!-- /tabGrid -->
+</div><!-- /tab-content -->
 
 <!-- Other figures -->
 <div class="row g-3">
@@ -101,7 +123,7 @@
     <div class="col-6 col-lg-3"><div class="mini-card"><div class="label">Project Funding – Net Held</div><div class="value">₹ @Fmt.Money(Model.FinanceNetHeld)</div></div></div>
     <div class="col-6 col-lg-3"><div class="mini-card"><div class="label">Broker Commission – Paid / Total</div><div class="value">₹ @Fmt.Money(Model.CommissionPaid) / @Fmt.Money(Model.CommissionTotal)</div></div></div>
 </div>
-<p class="text-muted small mt-3">Total Income = all customer receipts for this layout (refunds negative). Sale value uses the negotiated price of active (non-cancelled) sales. Click a status card to filter the plot grid; click a plot to open it.</p>
+<p class="text-muted small mt-3">Total Income = all customer receipts for this layout (refunds negative). Sale value uses the negotiated price of active (non-cancelled) sales. Click a status card to filter the plan and the grid; click a plot to open it.</p>
 
 <script>
 (function () {
@@ -118,7 +140,7 @@
             var title = g.previousElementSibling; if (title && title.classList.contains('block-title')) title.style.display = any ? '' : 'none';
         });
     }
-    cards.forEach(function (c) { c.addEventListener('click', function () { cards.forEach(function (x) { x.classList.remove('active'); }); c.classList.add('active'); filter = c.dataset.filter; apply(); }); });
+    cards.forEach(function (c) { c.addEventListener('click', function () { cards.forEach(function (x) { x.classList.remove('active'); }); c.classList.add('active'); filter = c.dataset.filter; apply(); if (window.planViewer) window.planViewer.setFilter(filter); }); });
     if (search) search.addEventListener('input', apply);
 })();
 </script>

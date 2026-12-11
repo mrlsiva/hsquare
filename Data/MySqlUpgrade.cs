@@ -10,6 +10,7 @@ public static class MySqlUpgrade
 {
     public static void Run(AppDbContext db)
     {
+        PlanColumns.EnsureMySql(db);
         foreach (var table in SqlServerUpgrade.LayoutTables)
         {
             var hasFk = db.Database.SqlQueryRaw<int>(

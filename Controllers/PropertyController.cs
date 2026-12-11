@@ -14,6 +14,16 @@ public class PropertyController : CrudController<PropertyLayout>
 
     protected override IQueryable<PropertyLayout> Query() => Set.AsNoTracking().Include(x => x.Plots).OrderBy(x => x.Name);
 
+    // Plan image / zones are maintained on the Layout Plan screens, not on this form: keep them.
+    protected override async Task BeforeSave(PropertyLayout m)
+    {
+        if (m.Id == 0) return;
+        var old = await Set.AsNoTracking().FirstOrDefaultAsync(x => x.Id == m.Id);
+        if (old == null) return;
+        m.PlanImagePath = old.PlanImagePath; m.PlanOriginalPath = old.PlanOriginalPath; m.PlanWidth = old.PlanWidth;
+        m.PlanHeight = old.PlanHeight; m.PlanZones = old.PlanZones; m.PlanUpdatedOn = old.PlanUpdatedOn;
+    }
+
     [HttpPost, ValidateAntiForgeryToken]
     public override async Task<IActionResult> Delete(int id)
     {

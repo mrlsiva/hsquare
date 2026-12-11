@@ -31,6 +31,10 @@ public class Plot : IEntity
     [StringLength(500)]
     public string Notes { get; set; }
 
+    /// <summary>Outline of this plot on the layout plan. JSON [[x,y],...], x/y as fractions (0-1) of the plan image size.</summary>
+    public string PlanShape { get; set; }
+    [NotMapped] public string Label => string.IsNullOrWhiteSpace(PlotNo) ? PlotCode : PlotNo;
+
     public PropertyLayout Layout { get; set; }
     public ICollection<PlotSale> Sales { get; set; }
     [NotMapped] public decimal? ReferencePrice => RatePerSqFt.HasValue ? AreaSqFt * RatePerSqFt.Value : (decimal?)null;

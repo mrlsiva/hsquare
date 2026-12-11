@@ -38,6 +38,16 @@ public class PropertyLayout : IEntity
     [StringLength(500)]
     public string Remarks { get; set; }
 
+    // Layout plan (uploaded image, or page 1 of an uploaded PDF rendered to PNG) and its non-plot areas.
+    [StringLength(300)] public string PlanImagePath { get; set; }
+    [StringLength(300)] public string PlanOriginalPath { get; set; }
+    public int? PlanWidth { get; set; }
+    public int? PlanHeight { get; set; }
+    /// <summary>JSON: [{"label":"PARK","points":[[x,y],...]}] with x/y as fractions (0-1) of the image size.</summary>
+    public string PlanZones { get; set; }
+    public DateTime? PlanUpdatedOn { get; set; }
+    [NotMapped] public bool HasPlan => !string.IsNullOrEmpty(PlanImagePath) && PlanWidth > 0 && PlanHeight > 0;
+
     public ICollection<Plot> Plots { get; set; }
 
     [NotMapped] public decimal TotalInvestment => LandPurchaseCost + OtherCosts;

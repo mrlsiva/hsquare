@@ -56,7 +56,7 @@
     {
       <div class="section">Administration</div>
       <a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-speedometer2"></i>Dashboard</a>
-      @if (isAdmin) { <a class="nav-link @Active("Property")" asp-controller="Property" asp-action="Index"><i class="bi bi-map"></i>Layout Master</a> }
+      @if (isAdmin) { <a class="nav-link @Active("Property")" asp-controller="Property" asp-action="Index"><i class="bi bi-map"></i>Layout Master</a><a class="nav-link @Active("LayoutPlan") ps-5 small" asp-controller="LayoutPlan" asp-action="Upload">Layout Plan</a> }
       <a class="nav-link @Active("Plots")" asp-controller="Plots" asp-action="Index"><i class="bi bi-grid-3x3-gap"></i>Plot Master</a>
       <a class="nav-link @Active("Customers")" asp-controller="Customers" asp-action="Index"><i class="bi bi-people"></i>Customer Master</a>
       <a class="nav-link @Active("PlotSales")" asp-controller="PlotSales" asp-action="Index"><i class="bi bi-house-check"></i>Plot Sales</a>
@@ -75,6 +75,7 @@
     {
       <div class="section">Broker Portal</div>
       <a class="nav-link @Active("BrokerPortal", "Index")" asp-controller="BrokerPortal" asp-action="Index"><i class="bi bi-speedometer2"></i>Broker Dashboard</a>
+      <a class="nav-link @Active("BrokerPortal", "Plan")" asp-controller="BrokerPortal" asp-action="Plan"><i class="bi bi-map"></i>Layout Plan</a>
       <a class="nav-link @Active("BrokerPortal", "Customers")" asp-controller="BrokerPortal" asp-action="Customers"><i class="bi bi-people"></i>My Customers</a>
       <a class="nav-link @Active("BrokerPortal", "Payments")" asp-controller="BrokerPortal" asp-action="Payments"><i class="bi bi-cash-coin"></i>Customer Payments</a>
       <a class="nav-link @Active("BrokerPortal", "Commission")" asp-controller="BrokerPortal" asp-action="Commission"><i class="bi bi-percent"></i>My Commission</a>

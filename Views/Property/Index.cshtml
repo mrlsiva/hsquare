@@ -25,6 +25,7 @@
                 {
                     <form asp-controller="Layouts" asp-action="Select" method="post" class="d-inline"><input type="hidden" name="layoutId" value="@x.Id" /><button class="btn btn-sm btn-primary">Open Layout</button></form>
                 }
+                <a asp-controller="LayoutPlan" asp-action="Upload" asp-route-id="@x.Id" class="btn btn-sm btn-outline-primary" title="Upload / map the layout plan"><i class="bi bi-map"></i> Plan@(x.HasPlan ? "" : " (none)")</a>
                 <a asp-action="Edit" asp-route-id="@x.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
                 <form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this layout?');"><button class="btn btn-sm btn-outline-danger">Delete</button></form>
             </td>

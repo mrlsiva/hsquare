@@ -28,21 +28,8 @@ public class DashboardVm
     public decimal CommissionTotal { get; set; }
     public decimal CommissionPaid { get; set; }
 
-    public List<PlotTile> Plots { get; set; } = new();
-}
+    public List<PlanPlot> Plots { get; set; } = new();
 
-public class PlotTile
-{
-    public int Id { get; set; }
-    public string PlotCode { get; set; }
-    public string PlotNo { get; set; }
-    public string Block { get; set; }
-    public decimal AreaSqFt { get; set; }
-    public string Facing { get; set; }
-    public string Status { get; set; }
-    public string Group { get; set; }
-    public string CustomerName { get; set; }
-    public string BrokerName { get; set; }
-    public decimal? SalePrice { get; set; }
-    public decimal Collected { get; set; }
+    /// <summary>Layout plan (null when no plan image has been uploaded for this layout).</summary>
+    public PlanViewerVm Plan { get; set; }
 }

@@ -52,6 +52,8 @@ public abstract class CrudController<T> : Controller where T : class, IEntity, n
     {
         if (LayoutRequired && !SelectedLayoutId.HasValue) return LayoutRedirect();
         var model = new T();
+        // Prefill from the link, e.g. /PlotSales/Create?PlotId=5 (from the layout plan).
+        if (Request.Query.Count > 0) { await TryUpdateModelAsync(model, ""); ModelState.Clear(); model.Id = 0; }
         await LoadLookups(model);
         return View("Edit", model);
     }

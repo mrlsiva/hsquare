@@ -66,3 +66,25 @@ The existing workbook tables are retained for compatibility. `PropertyLayout` is
 - For an existing database, back it up first, then start the application with `Database:AutoCreate` enabled so the idempotent upgrade runs, or execute `Database/03_MultiLayoutBrokerUpgrade.sql`. Existing rows are assigned to Layout ID 1 by the upgrade script. `01_Schema.sql` is for a new database.
 - On a fresh database, `Database:AutoCreate=true` creates the EF Core schema and seeds the initial `H Square Layout`.
 - Change the default Admin password immediately after first login. Create broker logins from Broker Master; do not share Admin credentials.
+
+## Layout plan (coloured plot map)
+Each layout can have its own plan drawing, with every plot coloured by status:
+🟩 Available · 🟧 Advance / Booked · 🟦 In Progress · 🟥 Sold · ⬜ On Hold.
+
+1. **Upload** – *Layout Master ▸ Plan* (or *Layout Plan* in the menu). PDF, PNG, JPG or WEBP. A PDF page is converted to a
+   sharp PNG in the browser (needs internet for the PDF reader). Files are stored in `App_Data/plans/` and served only to signed-in users.
+2. **Mark plots** – *Plan Mapper*:
+   - **Detect all plot boxes** finds every closed box and numbers them 1, 2, 3… row by row, left to right.
+     Delete anything that is not a plot (e.g. the area table) and fix numbers.
+   - **Click box** (W) adds one box; **Rectangle** (R) and **Polygon** (P) for boxes that are not closed / slanted plots;
+     **Area** (Z) marks the park / roads as grey, non-clickable labelled areas.
+   - Select (V) to renumber, drag to move, drag corner dots to reshape, Del to delete, Ctrl+Z undo, Ctrl+S save.
+   - On save, each number is linked to the plot with that Plot No. (or Plot ID); missing plots are created as *Available*
+     (fill in area, facing and rate in Plot Master).
+3. **View** – the Dashboard shows *Plan view* / *Grid view*. Hover a plot for details (customer, mobile, broker, sale, collected,
+   balance); click for a panel with actions (book, add customer, record receipt, edit). Status cards filter the plan;
+   search finds a plot / customer; zoom with the wheel, pinch on phones. **Image** downloads a PNG availability chart
+   (for WhatsApp); **Print / PDF** opens a print page with logo, legend and counts.
+4. **Brokers** see *Layout Plan* in the Broker Portal: availability for all plots, customer details only for their own customers.
+
+Colours change automatically: the plot status follows customer assignment (Reserved) and Plot Sales (Advance, Booked, In Progress, Sold, Cancelled).

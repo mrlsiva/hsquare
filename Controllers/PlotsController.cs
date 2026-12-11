@@ -24,10 +24,11 @@ public class PlotsController : CrudController<Plot>
         return true;
     }
 
-    protected override Task BeforeSave(Plot m)
+    protected override async Task BeforeSave(Plot m)
     {
         if (SelectedLayoutId.HasValue) m.LayoutId = SelectedLayoutId.Value;
         if (string.IsNullOrWhiteSpace(m.Status)) m.Status = "Available";
-        return Task.CompletedTask;
+        // The plan outline is maintained in the Plan Mapper, not on this form: keep it.
+        if (m.Id != 0) m.PlanShape = await Set.AsNoTracking().Where(p => p.Id == m.Id).Select(p => p.PlanShape).FirstOrDefaultAsync();
     }
 }

@@ -15,6 +15,7 @@ public static class SqlServerUpgrade
 
     public static void Run(AppDbContext db)
     {
+        PlanColumns.EnsureSqlServer(db);
         db.Database.ExecuteSqlRaw(@"
 IF OBJECT_ID(N'dbo.AppUser') IS NULL
     CREATE TABLE dbo.AppUser (
