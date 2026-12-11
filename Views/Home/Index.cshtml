@@ -1,0 +1,22 @@
+@model HSquare.Web.ViewModels.DashboardVm
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h4 class="mb-3">@Context.Session.GetString("LayoutName") Dashboard</h4>
+<div class="row g-3">
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-primary h-100"><div class="card-body"><div class="text-muted small">Total Plots</div><div class="fs-4 fw-semibold">@Model.TotalPlots</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-success h-100"><div class="card-body"><div class="text-muted small">Available Plots</div><div class="fs-4 fw-semibold">@Model.AvailablePlots</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-warning h-100"><div class="card-body"><div class="text-muted small">In-Progress Plots</div><div class="fs-4 fw-semibold">@Model.BookedPlots</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-danger h-100"><div class="card-body"><div class="text-muted small">Sold Plots</div><div class="fs-4 fw-semibold">@Model.SoldPlots</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted small">Total Income</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.CustomerCollections)</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-success h-100"><div class="card-body"><div class="text-muted small">Plot Sale Value</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.TotalPlotSaleValue)</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-danger h-100"><div class="card-body"><div class="text-muted small">Outstanding from Customers</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.OutstandingFromCustomers)</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-primary h-100"><div class="card-body"><div class="text-muted small">Owner Payments</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.OwnerPayments)</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-secondary h-100"><div class="card-body"><div class="text-muted small">Owner Payment Balance (agreement value only)</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.OwnerPaymentBalance)</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-warning h-100"><div class="card-body"><div class="text-muted small">Total Expenses</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.TotalExpenses)</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-dark h-100"><div class="card-body"><div class="text-muted small">Net Collections After Expenses</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.NetCollectionsAfterExpenses)</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-info h-100"><div class="card-body"><div class="text-muted small">Land Finance – Received</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.FinanceReceived)</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-info h-100"><div class="card-body"><div class="text-muted small">Land Finance – Returned</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.FinanceReturned)</div></div></div></div>
+    <div class="col-6 col-md-4 col-xl-3"><div class="card border-info h-100"><div class="card-body"><div class="text-muted small">Land Finance – Net Held</div><div class="fs-4 fw-semibold">₹ @Fmt.Money(Model.FinanceNetHeld)</div></div></div></div>
+</div>
+<p class="text-muted small mt-4">Customer collections include every customer transaction (receipts positive, refunds negative). Sale value uses the final negotiated price from Plot Sales (cancelled sales excluded).</p>

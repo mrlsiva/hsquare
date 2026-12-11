@@ -1,0 +1,4 @@
+using HSquare.Web.Data; using HSquare.Web.Models; using Microsoft.AspNetCore.Authorization; using Microsoft.AspNetCore.Mvc; using Microsoft.EntityFrameworkCore;
+namespace HSquare.Web.Controllers;
+[Authorize(Roles = Roles.Finance)]
+public class LayoutsController:Controller { private readonly AppDbContext db; public LayoutsController(AppDbContext d){db=d;} [HttpGet] public async Task<IActionResult> Select(){ var layouts=await db.PropertyLayouts.AsNoTracking().Where(x=>x.IsActive).OrderBy(x=>x.Name).ToListAsync(); return View(layouts);} [HttpPost,ValidateAntiForgeryToken] public async Task<IActionResult> Select(int layoutId){ if(!await db.PropertyLayouts.AnyAsync(x=>x.Id==layoutId&&x.IsActive)) return NotFound(); HttpContext.Session.SetString("LayoutId",layoutId.ToString()); HttpContext.Session.SetString("LayoutName",await db.PropertyLayouts.Where(x=>x.Id==layoutId).Select(x=>x.Name).FirstAsync()); return RedirectToAction("Index","Home"); } }
